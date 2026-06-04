@@ -1,0 +1,91 @@
+@using FlowerShop.Patterns.Structural.Composite
+@using Microsoft.AspNetCore.Html
+@model List<FlowerBundle>
+
+@{
+    ViewData["Title"] = "Flower Bundles & Bouquets";
+}
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="fw-bold">💐 Flower Bundles &amp; Bouquets</h1>
+            <p class="text-muted">
+                Pre-arranged bouquets and gift sets — each bundle is composed of individual
+                flowers using the <strong>Composite</strong> design pattern, so single flowers
+                and entire bouquets are treated uniformly.
+            </p>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No bundles are available right now. Please check back later.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var bundle in Model)
+            {
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-header text-white" style="background-color:#e75480;">
+                            <h5 class="mb-0">💐 @bundle.GetName()</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted fst-italic">@bundle.GetDescription()</p>
+
+                            <h6 class="mt-3 mb-2 fw-semibold">Contents:</h6>
+                            @RenderComponent(bundle, 0)
+
+                            @if (bundle.Markup > 1.0m)
+                            {
+                                var markupPct = (int)Math.Round((bundle.Markup - 1.0m) * 100);
+                                <p class="text-muted small mt-2">
+                                    * Includes @markupPct% packaging &amp; assembly fee.
+                                </p>
+                            }
+                        </div>
+                        <div class="card-footer d-flex justify-content-between align-items-center">
+                            <span class="fs-5 fw-bold text-success">@bundle.GetTotalPrice().ToString("C")</span>
+                            <a asp-controller="Catalog" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                                Browse flowers
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@functions {
+    IHtmlContent RenderComponent(IFlowerComponent component, int depth)
+    {
+        var indent = string.Concat(Enumerable.Repeat("&nbsp;&nbsp;&nbsp;", depth));
+        var sb = new System.Text.StringBuilder();
+
+        if (component.IsLeaf)
+        {
+            sb.Append("<div class=\"d-flex justify-content-between\">");
+            sb.Append($"  <span>{indent}🌸 {System.Net.WebUtility.HtmlEncode(component.GetName())}</span>");
+            sb.Append($"  <span class=\"text-muted\">{component.GetTotalPrice().ToString("C")}</span>");
+            sb.Append("</div>");
+        }
+        else
+        {
+            sb.Append("<div class=\"mt-1\">");
+            sb.Append("  <div class=\"d-flex justify-content-between fw-semibold text-primary\">");
+            sb.Append($"    <span>{indent}💐 {System.Net.WebUtility.HtmlEncode(component.GetName())}</span>");
+            sb.Append($"    <span>{component.GetTotalPrice().ToString("C")}</span>");
+            sb.Append("  </div>");
+            foreach (var child in component.Children)
+                sb.Append(RenderComponent(child, depth + 1).ToString());
+            sb.Append("</div>");
+        }
+
+        return new HtmlString(sb.ToString());
+    }
+}

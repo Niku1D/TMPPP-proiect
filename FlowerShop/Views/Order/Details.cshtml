@@ -1,0 +1,66 @@
+@model Order
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+    string StatusClass(OrderStatus s) => "status-" + s.ToString().ToLower();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="mb-1">Order #@Model.Id</h1>
+        <p class="text-muted mb-0">Placed @Model.CreatedAt.ToLocalTime().ToString("MMMM d, yyyy 'at' h:mm tt")</p>
+    </div>
+    <span class="status-badge @StatusClass(Model.Status)" style="font-size:1rem">@Model.Status</span>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card-clean p-4">
+            <h5 class="mb-3">Items</h5>
+            @foreach (var item in Model.Items)
+            {
+                <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+                    <img src="@item.Product?.ImageUrl" alt="@item.Product?.Name" style="width:64px;height:64px;border-radius:10px;object-fit:cover"/>
+                    <div class="flex-grow-1">
+                        <a asp-controller="Catalog" asp-action="Details" asp-route-id="@item.ProductId" class="text-reset">
+                            <strong>@item.Product?.Name</strong>
+                        </a>
+                        <div class="text-muted small">$@item.UnitPrice.ToString("0.00") × @item.Quantity</div>
+                    </div>
+                    <strong>$@((item.UnitPrice * item.Quantity).ToString("0.00"))</strong>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-clean p-4">
+            <h5 class="mb-3">Summary</h5>
+            <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Subtotal</span>
+                <span>$@Model.Subtotal.ToString("0.00")</span>
+            </div>
+            @if (Model.DiscountAmount > 0)
+            {
+                <div class="d-flex justify-content-between mb-2 text-success">
+                    <span>Discount @(Model.DiscountCode is not null ? $"({Model.DiscountCode.Code})" : "")</span>
+                    <span>−$@Model.DiscountAmount.ToString("0.00")</span>
+                </div>
+            }
+            <hr/>
+            <div class="d-flex justify-content-between">
+                <strong>Total</strong>
+                <strong style="color:var(--brand-primary)">$@Model.TotalPrice.ToString("0.00")</strong>
+            </div>
+
+            @if (Model.Status == OrderStatus.Pending)
+            {
+                <form asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="mt-3"
+                      onsubmit="return confirm('Cancel this order? Stock will be restored.');">
+                    @Html.AntiForgeryToken()
+                    <button class="btn btn-outline-danger w-100"><i class="bi bi-x-circle me-1"></i> Cancel order</button>
+                </form>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="mt-4"><a class="btn btn-brand-outline" asp-action="Index">← All my orders</a></div>

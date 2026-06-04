@@ -1,0 +1,40 @@
+@model List<Order>
+@{
+    ViewData["Title"] = "My orders";
+    string StatusClass(OrderStatus s) => "status-" + s.ToString().ToLower();
+}
+
+<h1 class="mb-4">My orders</h1>
+
+@if (!Model.Any())
+{
+    <div class="empty-state card-clean">
+        <i class="bi bi-bag-check"></i>
+        <h4>No orders yet</h4>
+        <p class="mb-3">When you place an order, it will appear here.</p>
+        <a class="btn btn-brand" asp-controller="Catalog" asp-action="Index">Start shopping</a>
+    </div>
+}
+else
+{
+    <div class="table-clean">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td><strong>#@o.Id</strong></td>
+                    <td>@o.CreatedAt.ToLocalTime().ToString("MMM d, yyyy • h:mm tt")</td>
+                    <td>@o.Items.Sum(i => i.Quantity)</td>
+                    <td>$@o.TotalPrice.ToString("0.00")</td>
+                    <td><span class="status-badge @StatusClass(o.Status)">@o.Status</span></td>
+                    <td class="text-end"><a asp-action="Details" asp-route-id="@o.Id" class="btn btn-brand-outline btn-sm">Details</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

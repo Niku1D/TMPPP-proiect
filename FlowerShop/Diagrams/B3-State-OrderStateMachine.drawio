@@ -1,0 +1,67 @@
+<mxfile host="drawio-plugin" modified="2026-06-02T20:45:30.699Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" etag="ngAlXJ2DEa99xSJqQRx3" version="22.1.22" type="embed">
+  <diagram id="b3-state" name="B3-State">
+    <mxGraphModel dx="1117" dy="776" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;B3 — State Pattern: OrderStateMachine&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="380" y="20" width="420" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="sm" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;OrderStateMachine&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- Allowed: static Dictionary&amp;lt;OrderStatus, HashSet&amp;lt;OrderStatus&amp;gt;&amp;gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ CanTransition(from, to): bool&lt;br/&gt;+ NextStates(from): IEnumerable&amp;lt;OrderStatus&amp;gt;&lt;br/&gt;+ Transition(ref current, next): void&lt;br/&gt;&lt;i&gt;throws InvalidOperationException on illegal move&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="52" y="118" width="380" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="enum" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;OrderStatus&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;Pending&lt;br/&gt;Processing&lt;br/&gt;Shipped&lt;br/&gt;Delivered&lt;br/&gt;Cancelled&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="515" y="95" width="240" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Admin/OrdersController&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ UpdateStatus(id, next: OrderStatus)&lt;br/&gt;&lt;i&gt;// stateMachine.Transition(ref order.Status, next)&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="475" y="306" width="296" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="diagram" value="&lt;b&gt;Allowed transitions&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="458" y="674" width="280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p" value="Pending" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="118" y="754" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pr" value="Processing" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="358" y="754" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="sh" value="Shipped" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="598" y="754" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="de" value="Delivered" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="838" y="754" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ca" value="Cancelled" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="358" y="914" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" style="endArrow=open;html=1;" parent="1" source="p" target="pr" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" style="endArrow=open;html=1;" parent="1" source="pr" target="sh" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" style="endArrow=open;html=1;" parent="1" source="sh" target="de" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" style="endArrow=open;html=1;" parent="1" source="p" target="ca" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" style="endArrow=open;html=1;" parent="1" source="pr" target="ca" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=open;html=1;" parent="1" source="sm" target="enum" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1l" value="«validates»" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e1" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=open;html=1;" parent="1" source="ctrl" target="sm" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2l" value="«uses»" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e2" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

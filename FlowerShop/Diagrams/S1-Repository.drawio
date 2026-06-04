@@ -1,0 +1,52 @@
+<mxfile host="drawio-plugin" modified="2026-05-25T10:30:00.000Z" agent="ClaudeCode" etag="s1-repo" version="22.1.22" type="embed">
+  <diagram id="s1-repo" name="S1-Repository">
+    <mxGraphModel dx="2400" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;S1 — Repository Pattern&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="600" y="20" width="420" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iprod" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IProductRepository&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ GetAllAsync(filter?: ProductFilter): Task&amp;lt;List&amp;lt;Product&amp;gt;&amp;gt;&lt;br/&gt;+ GetByIdAsync(id): Task&amp;lt;Product?&amp;gt;&lt;br/&gt;+ AddAsync(p: Product): Task&lt;br/&gt;+ UpdateAsync(p: Product): Task&lt;br/&gt;+ DeleteAsync(id): Task&lt;br/&gt;+ GetLowStockAsync(threshold): Task&amp;lt;List&amp;lt;Product&amp;gt;&amp;gt;&lt;br/&gt;+ GetCategoriesAsync(): Task&amp;lt;List&amp;lt;Category&amp;gt;&amp;gt;&lt;br/&gt;+ GetFeaturedAsync(take): Task&amp;lt;List&amp;lt;Product&amp;gt;&amp;gt;&lt;br/&gt;+ GetRecentAsync(take): Task&amp;lt;List&amp;lt;Product&amp;gt;&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="380" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="iorder" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IOrderRepository&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ GetByIdAsync(id): Task&amp;lt;Order?&amp;gt;&lt;br/&gt;+ GetByUserAsync(userId): Task&amp;lt;List&amp;lt;Order&amp;gt;&amp;gt;&lt;br/&gt;+ GetAllAsync(status?): Task&amp;lt;List&amp;lt;Order&amp;gt;&amp;gt;&lt;br/&gt;+ AddAsync(o: Order): Task&lt;br/&gt;+ UpdateAsync(o: Order): Task&lt;br/&gt;+ CountTodayAsync(): Task&amp;lt;int&amp;gt;&lt;br/&gt;+ RevenueTodayAsync(): Task&amp;lt;decimal&amp;gt;&lt;br/&gt;+ GetLatestAsync(count): Task&amp;lt;List&amp;lt;Order&amp;gt;&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="500" y="100" width="380" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="iuser" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IUserRepository&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ GetByIdAsync(id): Task&amp;lt;User?&amp;gt;&lt;br/&gt;+ GetByEmailAsync(email): Task&amp;lt;User?&amp;gt;&lt;br/&gt;+ AddAsync(u: User): Task&lt;br/&gt;+ UpdateAsync(u: User): Task&lt;br/&gt;+ EmailExistsAsync(email): Task&amp;lt;bool&amp;gt;&lt;br/&gt;+ CountCustomersAsync(): Task&amp;lt;int&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="940" y="100" width="380" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="prepo" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ProductRepository&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- db: AppDbContext&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ ProductRepository(db: AppDbContext)&lt;br/&gt;+ &lt;i&gt;implements IProductRepository methods&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="60" y="440" width="380" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="orepo" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;OrderRepository&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- db: AppDbContext&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ OrderRepository(db: AppDbContext)&lt;br/&gt;+ &lt;i&gt;implements IOrderRepository methods&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="500" y="440" width="380" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="urepo" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;UserRepository&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- db: AppDbContext&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ UserRepository(db: AppDbContext)&lt;br/&gt;+ &lt;i&gt;implements IUserRepository methods&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="940" y="440" width="380" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;AppDbContext&lt;/b&gt;&lt;br/&gt;&lt;i&gt;(EF Core DbContext)&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Products: DbSet&amp;lt;Product&amp;gt;&lt;br/&gt;+ Orders: DbSet&amp;lt;Order&amp;gt;&lt;br/&gt;+ Users: DbSet&amp;lt;User&amp;gt;&lt;br/&gt;+ Categories: DbSet&amp;lt;Category&amp;gt;&lt;br/&gt;+ OrderItems: DbSet&amp;lt;OrderItem&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="500" y="700" width="380" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=block;endFill=0;dashed=1;html=1;" edge="1" parent="1" source="prepo" target="iprod">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;endFill=0;dashed=1;html=1;" edge="1" parent="1" source="orepo" target="iorder">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=block;endFill=0;dashed=1;html=1;" edge="1" parent="1" source="urepo" target="iuser">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="endArrow=open;html=1;" edge="1" parent="1" source="prepo" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="endArrow=open;html=1;" edge="1" parent="1" source="orepo" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="endArrow=open;html=1;" edge="1" parent="1" source="urepo" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

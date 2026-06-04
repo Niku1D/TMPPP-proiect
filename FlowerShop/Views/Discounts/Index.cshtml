@@ -1,0 +1,49 @@
+@model List<DiscountCode>
+@{ ViewData["Title"] = "Discount codes"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-1">Discount codes</h1>
+        <p class="text-muted mb-0">@Model.Count code@(Model.Count == 1 ? "" : "s")</p>
+    </div>
+    <a href="/Admin/Discounts/Create" class="btn btn-brand"><i class="bi bi-plus-lg me-1"></i>New code</a>
+</div>
+
+<div class="table-clean">
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr>
+                <th class="ps-3">Code</th><th>Discount</th><th>Min order</th><th>Expires</th><th>Uses</th><th>Status</th><th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td class="ps-3"><strong>@c.Code</strong></td>
+                <td>@c.Percentage%</td>
+                <td>$@c.MinOrderTotal.ToString("0.00")</td>
+                <td>@(c.ExpiresAt?.ToLocalTime().ToString("MMM d, yyyy") ?? "—")</td>
+                <td>@c.UsageCount@(c.MaxUses > 0 ? $" / {c.MaxUses}" : "")</td>
+                <td>
+                    @if (c.IsActive)
+                    {
+                        <span class="status-badge status-delivered">Active</span>
+                    }
+                    else
+                    {
+                        <span class="status-badge status-cancelled">Disabled</span>
+                    }
+                </td>
+                <td class="text-end pe-3">
+                    <a href="/Admin/Discounts/Edit/@c.Id" class="btn btn-link btn-sm"><i class="bi bi-pencil"></i></a>
+                    <form action="/Admin/Discounts/Delete/@c.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this code?');">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-link btn-sm text-danger" type="submit"><i class="bi bi-trash"></i></button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

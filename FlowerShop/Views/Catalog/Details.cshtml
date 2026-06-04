@@ -1,0 +1,196 @@
+@model ProductDetailsViewModel
+@{
+    ViewData["Title"] = Model.Product.Name;
+    var p = Model.Product;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Catalog" asp-action="Index">Shop</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Catalog" asp-action="Index" asp-route-categoryId="@p.CategoryId">@p.Category?.Name</a></li>
+        <li class="breadcrumb-item active">@p.Name</li>
+    </ol>
+</nav>
+
+<div class="row g-5">
+    <div class="col-lg-6">
+        <div class="card-clean p-3">
+            @if (!string.IsNullOrEmpty(p.ImageUrl))
+            {
+                <img src="@p.ImageUrl" class="img-fluid rounded-3" alt="@p.Name" style="width:100%;height:480px;object-fit:cover"/>
+            }
+            else
+            {
+                <div class="d-flex align-items-center justify-content-center rounded-3" style="height:480px;background:#fce8ef">
+                    <i class="bi bi-flower3" style="font-size:6rem;color:var(--brand-accent)"></i>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="d-flex gap-2 mb-2">
+            <span class="badge-pill" style="background:rgba(184,51,106,.1);color:var(--brand-primary);padding:.35rem .9rem;border-radius:999px;font-size:.85rem;font-weight:500">@p.Category?.Name</span>
+            @if (p.IsFeatured) { <span class="badge-pill" style="background:rgba(90,138,90,.15);color:var(--brand-leaf-dark);padding:.35rem .9rem;border-radius:999px;font-size:.85rem;font-weight:500">Featured</span> }
+        </div>
+        <h1 class="mb-2">@p.Name</h1>
+        <p class="text-muted">SKU: @p.Sku • Color: @p.Color</p>
+
+        @if (Model.Reviews.Any())
+        {
+            <div class="rating-row mb-3">
+                @await Html.PartialAsync("_Stars", p.AverageRating)
+                <span class="text-muted small">@p.AverageRating.ToString("0.0") • @Model.Reviews.Count review@(Model.Reviews.Count == 1 ? "" : "s")</span>
+            </div>
+        }
+
+        <h2 style="color:var(--brand-primary);font-size:2.4rem">$@p.Price.ToString("0.00")</h2>
+        <p class="mt-3" style="font-size:1.05rem">@p.Description</p>
+
+        <div class="mb-3">
+            @if (p.Stock > 5)
+            {
+                <span class="text-success"><i class="bi bi-check-circle-fill"></i> In stock — @p.Stock available</span>
+            }
+            else if (p.Stock > 0)
+            {
+                <span class="text-warning"><i class="bi bi-exclamation-triangle-fill"></i> Hurry! Only @p.Stock left</span>
+            }
+            else
+            {
+                <span class="text-danger"><i class="bi bi-x-circle-fill"></i> Currently out of stock</span>
+            }
+        </div>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <div class="row g-2 align-items-end" style="max-width:420px">
+                <form asp-controller="Cart" asp-action="Add" method="post" class="col-8 d-flex gap-2">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="productId" value="@p.Id"/>
+                    <input type="number" name="quantity" value="1" min="1" max="@p.Stock" class="form-control" style="max-width:90px"/>
+                    <button type="submit" class="btn btn-brand flex-grow-1" @(p.Stock <= 0 ? "disabled" : "")>
+                        <i class="bi bi-bag-plus me-1"></i> Add to cart
+                    </button>
+                </form>
+                <form asp-controller="Wishlist" asp-action="Toggle" method="post" class="col-4">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="productId" value="@p.Id"/>
+                    <input type="hidden" name="returnUrl" value="@Context.Request.Path"/>
+                    <button class="btn btn-brand-outline w-100">
+                        <i class="bi @(Model.InWishlist ? "bi-heart-fill" : "bi-heart")"></i>
+                        @(Model.InWishlist ? "Saved" : "Save")
+                    </button>
+                </form>
+            </div>
+        }
+        else
+        {
+            <a class="btn btn-brand" asp-controller="Account" asp-action="Login"><i class="bi bi-box-arrow-in-right me-1"></i> Sign in to buy</a>
+        }
+
+        <div class="card-clean p-3 mt-4">
+            <div class="row text-center">
+                <div class="col">
+                    <i class="bi bi-truck d-block mb-1" style="color:var(--brand-primary);font-size:1.4rem"></i>
+                    <small class="text-muted">Same-day delivery</small>
+                </div>
+                <div class="col border-start border-end">
+                    <i class="bi bi-shield-check d-block mb-1" style="color:var(--brand-primary);font-size:1.4rem"></i>
+                    <small class="text-muted">7-day freshness</small>
+                </div>
+                <div class="col">
+                    <i class="bi bi-arrow-counterclockwise d-block mb-1" style="color:var(--brand-primary);font-size:1.4rem"></i>
+                    <small class="text-muted">Easy returns</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<section class="mb-5">
+    <h2 class="mb-4">Customer reviews</h2>
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card-clean p-4 text-center">
+                <div class="stars lg mb-2">@await Html.PartialAsync("_Stars", p.AverageRating)</div>
+                <div style="font-size:2.5rem;font-weight:700;font-family:'Playfair Display',serif">
+                    @(Model.Reviews.Any() ? p.AverageRating.ToString("0.0") : "—")
+                </div>
+                <div class="text-muted">Based on @Model.Reviews.Count review@(Model.Reviews.Count == 1 ? "" : "s")</div>
+            </div>
+
+            @if (Model.CanReview)
+            {
+                <form asp-controller="Reviews" asp-action="Submit" method="post" class="card-clean p-4 mt-3">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="productId" value="@p.Id"/>
+                    <h5>Write a review</h5>
+                    <div class="mb-2">
+                        <label class="form-label small">Rating</label>
+                        <select name="rating" class="form-select">
+                            <option value="5">★★★★★ — Excellent</option>
+                            <option value="4">★★★★ — Good</option>
+                            <option value="3">★★★ — Fair</option>
+                            <option value="2">★★ — Poor</option>
+                            <option value="1">★ — Awful</option>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small">Your comment</label>
+                        <textarea name="comment" rows="3" class="form-control" required></textarea>
+                    </div>
+                    <button class="btn btn-brand w-100">Post review</button>
+                </form>
+            }
+            else if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="card-clean p-3 mt-3 text-muted small">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Reviews are only available to customers who have purchased this product.
+                </div>
+            }
+        </div>
+        <div class="col-lg-8">
+            @if (!Model.Reviews.Any())
+            {
+                <div class="empty-state card-clean">
+                    <i class="bi bi-chat-quote"></i>
+                    <h5>No reviews yet</h5>
+                    <p class="mb-0">Be the first to leave one!</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var r in Model.Reviews)
+                {
+                    <div class="card-clean p-4 mb-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <strong>@r.User?.Name</strong>
+                                <span class="text-muted small ms-2">@r.CreatedAt.ToLocalTime().ToString("MMM d, yyyy")</span>
+                            </div>
+                            <span class="stars">@await Html.PartialAsync("_Stars", (double)r.Rating)</span>
+                        </div>
+                        <p class="mb-0">@r.Comment</p>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+@if (Model.Related.Any())
+{
+    <section class="mb-5">
+        <h2 class="mb-4">You might also like</h2>
+        <div class="row g-4">
+            @foreach (var rp in Model.Related)
+            {
+                <div class="col-6 col-md-3">@await Html.PartialAsync("_ProductCard", rp)</div>
+            }
+        </div>
+    </section>
+}

@@ -1,0 +1,52 @@
+<mxfile host="drawio-plugin" modified="2026-06-02T20:48:43.121Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" etag="v8wVZJZQvTzI8iae9s95" version="22.1.22" type="embed">
+  <diagram id="c2-builder" name="C2-Builder">
+    <mxGraphModel dx="1117" dy="776" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;C2 — Builder Pattern: OrderBuilder&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="380" y="20" width="420" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="builder" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;OrderBuilder&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- _userId: int&lt;br/&gt;- _items: List&amp;lt;OrderItem&amp;gt;&lt;br/&gt;- _status: OrderStatus = Pending&lt;br/&gt;- _discount: DiscountCode?&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ ForUser(userId): OrderBuilder&lt;br/&gt;+ WithItems(cartItems): OrderBuilder&lt;br/&gt;+ WithStatus(status): OrderBuilder&lt;br/&gt;+ WithDiscount(discount): OrderBuilder&lt;br/&gt;+ Build(): Order&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="283" y="167" width="300" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="order" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Order&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Id: int&lt;br/&gt;+ UserId: int&lt;br/&gt;+ Status: OrderStatus&lt;br/&gt;+ Subtotal: decimal&lt;br/&gt;+ DiscountAmount: decimal&lt;br/&gt;+ TotalPrice: decimal&lt;br/&gt;+ DiscountCodeId: int?&lt;br/&gt;+ CreatedAt: DateTime&lt;br/&gt;+ Items: List&amp;lt;OrderItem&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="661" y="162" width="260" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="orderitem" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;OrderItem&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Id: int&lt;br/&gt;+ OrderId: int&lt;br/&gt;+ ProductId: int&lt;br/&gt;+ Quantity: int&lt;br/&gt;+ UnitPrice: decimal&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="754" y="439" width="260" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="cartitem" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;CartItem&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ ProductId: int&lt;br/&gt;+ Product: Product?&lt;br/&gt;+ Quantity: int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="145" y="496" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="discount" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;DiscountCode&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Id: int&lt;br/&gt;+ Code: string&lt;br/&gt;+ Percentage: int&lt;br/&gt;+ MinOrderTotal: decimal&lt;br/&gt;+ IsActive: bool&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="440" y="485" width="260" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=open;html=1;dashed=1;" parent="1" source="builder" target="order" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1l" value="«builds»" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e1" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=diamondThin;endFill=1;html=1;startArrow=none;endSize=14;" parent="1" source="orderitem" target="order" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2l" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e2" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=open;html=1;" parent="1" source="builder" target="cartitem" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3l" value="«reads»" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e3" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="endArrow=open;html=1;" parent="1" source="builder" target="discount" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4l" value="«applies»" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e4" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

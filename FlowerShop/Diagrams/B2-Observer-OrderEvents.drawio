@@ -1,0 +1,37 @@
+<mxfile host="drawio-plugin" modified="2026-06-02T20:44:45.692Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" etag="JbWAQ7CEhasMXMLY046t" version="22.1.22" type="embed">
+  <diagram id="b2-observer" name="B2-Observer">
+    <mxGraphModel dx="1117" dy="776" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;B2 — Observer Pattern: IOrderEventHandler&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="380" y="20" width="420" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iface" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IOrderEventHandler&lt;/b&gt;&lt;br/&gt;&lt;i&gt;«Observer»&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ HandleOrderPlacedAsync(order: Order): Task&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="440" y="120" width="320" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="facade" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;OrderFacade&lt;/b&gt;&lt;br/&gt;&lt;i&gt;«Subject / Publisher»&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- eventHandlers: IEnumerable&amp;lt;IOrderEventHandler&amp;gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ PlaceOrderAsync(...)&lt;br/&gt;&lt;i&gt;// foreach h in handlers → h.HandleOrderPlacedAsync(order)&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="40" y="120" width="340" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="stock" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;StockReducerHandler&lt;/b&gt;&lt;br/&gt;&lt;i&gt;«ConcreteObserver»&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- products: IProductRepository&lt;br/&gt;- log: ILogger&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ HandleOrderPlacedAsync(order): Task&lt;br/&gt;&lt;i&gt;// reduces product Stock per item&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="144" y="329" width="340" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="low" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;LowStockCheckerHandler&lt;/b&gt;&lt;br/&gt;&lt;i&gt;«ConcreteObserver»&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- products: IProductRepository&lt;br/&gt;- log: ILogger&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ HandleOrderPlacedAsync(order): Task&lt;br/&gt;&lt;i&gt;// logs warning if Stock &amp;lt; 5&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="599" y="326" width="340" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=block;endFill=0;dashed=1;html=1;" parent="1" source="stock" target="iface" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;endFill=0;dashed=1;html=1;" parent="1" source="low" target="iface" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=open;html=1;" parent="1" source="facade" target="iface" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3l" value="«notifies»" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e3" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

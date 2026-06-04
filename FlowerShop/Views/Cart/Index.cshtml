@@ -1,0 +1,100 @@
+@model CartPageViewModel
+@{ ViewData["Title"] = "Cart"; }
+
+<h1 class="mb-4"><i class="bi bi-bag me-2" style="color:var(--brand-primary)"></i>Your cart</h1>
+
+@if (!Model.Lines.Any())
+{
+    <div class="empty-state card-clean">
+        <i class="bi bi-bag"></i>
+        <h4>Your cart is empty</h4>
+        <p class="mb-3">Discover beautiful blooms to fill it up.</p>
+        <a class="btn btn-brand" asp-controller="Catalog" asp-action="Index">Browse the catalog</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card-clean p-3">
+                @foreach (var line in Model.Lines)
+                {
+                    <div class="d-flex gap-3 align-items-center py-3 border-bottom">
+                        <img src="@line.Product.ImageUrl" alt="@line.Product.Name" style="width:84px;height:84px;border-radius:12px;object-fit:cover"/>
+                        <div class="flex-grow-1">
+                            <a asp-controller="Catalog" asp-action="Details" asp-route-id="@line.Product.Id" class="text-reset">
+                                <h5 class="mb-0">@line.Product.Name</h5>
+                            </a>
+                            <div class="text-muted small">@line.Product.Color • @line.Product.Category?.Name</div>
+                            <div class="mt-1">$@line.Product.Price.ToString("0.00") each</div>
+                        </div>
+                        <form asp-controller="Cart" asp-action="Update" method="post" class="d-flex gap-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="productId" value="@line.Product.Id"/>
+                            <input type="number" name="quantity" value="@line.Quantity" min="1" max="@line.Product.Stock" class="form-control" style="width:80px"/>
+                            <button class="btn btn-brand-outline btn-sm"><i class="bi bi-arrow-clockwise"></i></button>
+                        </form>
+                        <div class="text-end" style="min-width:90px">
+                            <strong>$@line.Subtotal.ToString("0.00")</strong>
+                        </div>
+                        <form asp-controller="Cart" asp-action="Remove" method="post" class="m-0">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="productId" value="@line.Product.Id"/>
+                            <button type="submit" class="btn btn-link text-danger" title="Remove"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="cart-summary">
+                <h5 class="mb-3">Order summary</h5>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Subtotal</span>
+                    <strong>$@Model.Subtotal.ToString("0.00")</strong>
+                </div>
+                @if (Model.DiscountAmount > 0)
+                {
+                    <div class="d-flex justify-content-between mb-2 text-success">
+                        <span>Discount</span>
+                        <strong>−$@Model.DiscountAmount.ToString("0.00")</strong>
+                    </div>
+                }
+                <hr/>
+                <div class="d-flex justify-content-between mb-3">
+                    <span style="font-size:1.1rem">Total</span>
+                    <strong style="font-size:1.4rem;color:var(--brand-primary)">$@Model.Total.ToString("0.00")</strong>
+                </div>
+
+                <form asp-controller="Cart" asp-action="ApplyCode" method="post" class="mb-3">
+                    @Html.AntiForgeryToken()
+                    <label class="form-label small fw-semibold">Discount code</label>
+                    <div class="input-group">
+                        <input type="text" name="code" class="form-control" placeholder="WELCOME10" value="@Model.DiscountCode"/>
+                        <button class="btn btn-brand-outline">Apply</button>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.DiscountError))
+                    {
+                        <div class="text-danger small mt-1"><i class="bi bi-exclamation-circle"></i> @Model.DiscountError</div>
+                    }
+                    @if (Model.DiscountAmount > 0)
+                    {
+                        <div class="text-success small mt-1"><i class="bi bi-check-circle"></i> Code applied!</div>
+                    }
+                </form>
+
+                <form asp-controller="Order" asp-action="Place" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="discountCode" value="@Model.DiscountCode"/>
+                    <button type="submit" class="btn btn-brand w-100 btn-lg">
+                        <i class="bi bi-lock-fill me-1"></i> Place order
+                    </button>
+                </form>
+
+                <p class="text-muted small text-center mt-3 mb-0">
+                    <i class="bi bi-shield-check"></i> Secure checkout
+                </p>
+            </div>
+        </div>
+    </div>
+}

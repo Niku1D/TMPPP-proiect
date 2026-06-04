@@ -1,0 +1,84 @@
+@model HomeViewModel
+@{ ViewData["Title"] = "Hand-picked flowers, delivered with care"; }
+
+<section class="hero">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge-pill"><i class="bi bi-stars me-1"></i>NEW SPRING COLLECTION</span>
+            <h1>A garden of <em>fresh blooms</em><br/>delivered to your door.</h1>
+            <p class="lead">From single-stem roses to wedding-ready bouquets — plus vases, tools, and gift wrap. Everything you need for a moment that matters.</p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <a asp-controller="Catalog" asp-action="Index" class="btn btn-brand btn-lg">
+                    <i class="bi bi-bag me-1"></i> Shop the catalog
+                </a>
+                <a asp-controller="Catalog" asp-action="Index" asp-route-featured="true" class="btn btn-brand-outline btn-lg">
+                    See featured →
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block text-center">
+            <i class="bi bi-flower2" style="font-size:14rem; color: var(--brand-primary); opacity:.85"></i>
+        </div>
+    </div>
+</section>
+
+<section class="mb-5">
+    <div class="section-heading">
+        <div>
+            <h2>Shop by category</h2>
+            <div class="section-sub">Find the perfect bloom for any occasion</div>
+        </div>
+    </div>
+    <div class="row g-3">
+        @foreach (var c in Model.Categories)
+        {
+            <div class="col-6 col-md-4 col-lg-3">
+                <a class="category-chip" asp-controller="Catalog" asp-action="Index" asp-route-categoryId="@c.Id">
+                    <i class="bi @c.Icon"></i>
+                    <div class="cat-name">@c.Name</div>
+                </a>
+            </div>
+        }
+    </div>
+</section>
+
+@if (Model.Featured.Any())
+{
+    <section class="mb-5">
+        <div class="section-heading">
+            <div>
+                <h2>Featured this week</h2>
+                <div class="section-sub">Hand-picked by our florists</div>
+            </div>
+            <a asp-controller="Catalog" asp-action="Index" asp-route-featured="true" class="btn btn-brand-outline btn-sm">View all</a>
+        </div>
+        <div class="row g-4">
+            @foreach (var p in Model.Featured)
+            {
+                <div class="col-6 col-md-3">@await Html.PartialAsync("_ProductCard", p)</div>
+            }
+        </div>
+    </section>
+}
+
+<section class="mb-5">
+    <div class="section-heading">
+        <div>
+            <h2>Just arrived</h2>
+            <div class="section-sub">The newest additions to our shop</div>
+        </div>
+        <a asp-controller="Catalog" asp-action="Index" asp-route-sort="newest" class="btn btn-brand-outline btn-sm">View all</a>
+    </div>
+    <div class="row g-4">
+        @foreach (var p in Model.Recent)
+        {
+            <div class="col-6 col-md-4 col-lg-2">@await Html.PartialAsync("_ProductCard", p)</div>
+        }
+    </div>
+</section>
+
+<section class="card-clean p-5 text-center mb-5">
+    <h2>Save 10% on your first order</h2>
+    <p class="lead text-muted mb-3">Use code <strong style="color:var(--brand-primary)">WELCOME10</strong> at checkout.</p>
+    <a asp-controller="Account" asp-action="Register" class="btn btn-brand">Create an account</a>
+</section>

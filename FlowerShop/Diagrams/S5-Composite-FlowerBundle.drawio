@@ -1,0 +1,77 @@
+<mxfile host="drawio-plugin" modified="2026-06-02T21:11:17.240Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" etag="L2ibcw0kH_rKPwfcJWiy" version="22.1.22" type="embed">
+  <diagram id="s5-composite" name="S5-Composite">
+    <mxGraphModel dx="1569" dy="1676" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;S5 - Composite Pattern: Flower Bundles&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=17;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="340" y="-44" width="560" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="ifc" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IFlowerComponent&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0;margin-left:4px;&quot;&gt;+ GetName(): string&lt;br/&gt;+ GetTotalPrice(): decimal&lt;br/&gt;+ GetDescription(): string&lt;br/&gt;+ Display(depth): string&lt;br/&gt;+ IsLeaf: bool&lt;br/&gt;+ Children: IReadOnlyList&amp;lt;IFlowerComponent&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="479" y="70" width="320" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="leaf" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;FlowerLeaf&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Leaf&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0;margin-left:4px;&quot;&gt;- Product: Product&lt;br/&gt;- Quantity: int&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0;margin-left:4px;&quot;&gt;+ FlowerLeaf(product, quantity)&lt;br/&gt;+ GetName(): string&lt;br/&gt;+ GetTotalPrice(): decimal // Price x Qty&lt;br/&gt;+ GetDescription(): string&lt;br/&gt;+ IsLeaf =&gt; true&lt;br/&gt;+ Children =&gt; empty&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="567" y="389" width="232" height="183" as="geometry" />
+        </mxCell>
+        <mxCell id="bundle" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;FlowerBundle&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Composite&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0;margin-left:4px;&quot;&gt;- _children: List&amp;lt;IFlowerComponent&amp;gt;&lt;br/&gt;+ Name: string&lt;br/&gt;+ Description: string&lt;br/&gt;+ Markup: decimal&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0;margin-left:4px;&quot;&gt;+ FlowerBundle(name, desc, markup)&lt;br/&gt;+ Add(component: IFlowerComponent)&lt;br/&gt;+ Remove(component: IFlowerComponent)&lt;br/&gt;+ GetName(): string&lt;br/&gt;+ GetTotalPrice(): decimal // Sum(children) x Markup&lt;br/&gt;+ GetDescription(): string&lt;br/&gt;+ Display(depth): string&lt;br/&gt;+ IsLeaf =&gt; false&lt;br/&gt;+ Children: IReadOnlyList&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="871" y="259" width="310" height="265" as="geometry" />
+        </mxCell>
+        <mxCell id="product" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Product&lt;/b&gt;&lt;br/&gt;&lt;i&gt;Entity&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0;margin-left:4px;&quot;&gt;+ Id: int&lt;br/&gt;+ Name: string&lt;br/&gt;+ Price: decimal&lt;br/&gt;+ Stock: int&lt;br/&gt;+ Description: string&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="333" y="414" width="143" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="svc" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;BundleService&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0;margin-left:4px;&quot;&gt;- products: IProductRepository&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0;margin-left:4px;&quot;&gt;+ BuildAsync(name, desc, markup, items): Task&amp;lt;FlowerBundle?&amp;gt;&lt;br/&gt;+ GetFeaturedBundlesAsync(): Task&amp;lt;List&amp;lt;FlowerBundle&amp;gt;&amp;gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="99" y="164" width="320" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl" value="&lt;p style=&quot;margin:0;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;BundlesController&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0;margin-left:4px;&quot;&gt;+ Index(): IActionResult&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="59" y="330" width="167" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=block;endFill=0;dashed=1;html=1;" parent="1" source="leaf" target="ifc" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1l" value="implements" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e1" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;endFill=0;dashed=1;html=1;" parent="1" source="bundle" target="ifc" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2l" value="implements" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e2" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=open;endSize=8;startArrow=ERmanyToOne;startFill=0;html=1;" parent="1" source="bundle" target="ifc" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1028" y="159" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3l" value="_children 0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e3" vertex="1" connectable="0">
+          <mxGeometry x="-0.3" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="endArrow=open;html=1;" parent="1" source="leaf" target="product" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4l" value="wraps" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e4" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="endArrow=open;dashed=1;html=1;" parent="1" source="svc" target="bundle" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5l" value="creates" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e5" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="endArrow=open;dashed=1;html=1;" parent="1" source="svc" target="leaf" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6l" value="creates" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e6" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="endArrow=open;html=1;" parent="1" source="ctrl" target="svc" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7l" value="uses" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e7" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,104 @@
+@model DashboardSnapshot
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    string StatusClass(OrderStatus s) => "status-" + s.ToString().ToLower();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-1">Dashboard</h1>
+        <p class="text-muted mb-0">Welcome back, @User.Identity!.Name</p>
+    </div>
+    <span class="text-muted small"><i class="bi bi-clock"></i> @DateTime.UtcNow.ToLocalTime().ToString("MMMM d, yyyy")</span>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-tile">
+            <div class="stat-label"><i class="bi bi-receipt me-1"></i>Orders today</div>
+            <div class="stat-num">@Model.OrdersToday</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-tile alt">
+            <div class="stat-label"><i class="bi bi-cash-coin me-1"></i>Revenue today</div>
+            <div class="stat-num">$@Model.RevenueToday.ToString("0.00")</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-tile warn">
+            <div class="stat-label"><i class="bi bi-exclamation-triangle me-1"></i>Low stock</div>
+            <div class="stat-num">@Model.LowStock.Count</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-tile info">
+            <div class="stat-label"><i class="bi bi-people me-1"></i>Customers</div>
+            <div class="stat-num">@Model.CustomersTotal</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card-clean">
+            <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+                <h5 class="mb-0">Recent orders</h5>
+                <a href="/Admin/Orders" class="btn btn-brand-outline btn-sm">View all</a>
+            </div>
+            @if (!Model.LatestOrders.Any())
+            {
+                <div class="empty-state"><i class="bi bi-bag"></i><p class="mb-0">No orders yet.</p></div>
+            }
+            else
+            {
+                <table class="table mb-0">
+                    <thead>
+                        <tr><th class="ps-3">Order</th><th>Customer</th><th>Total</th><th>Status</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var o in Model.LatestOrders)
+                    {
+                        <tr>
+                            <td class="ps-3">#@o.Id</td>
+                            <td>@o.User?.Name</td>
+                            <td>$@o.TotalPrice.ToString("0.00")</td>
+                            <td><span class="status-badge @StatusClass(o.Status)">@o.Status</span></td>
+                            <td class="text-end pe-3"><a href="/Admin/Orders/Details/@o.Id" class="btn btn-link btn-sm">Open →</a></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card-clean">
+            <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle text-warning me-1"></i>Low stock</h5>
+                <a href="/Admin/Products" class="btn btn-brand-outline btn-sm">Manage</a>
+            </div>
+            <ul class="list-group list-group-flush">
+                @if (!Model.LowStock.Any())
+                {
+                    <li class="list-group-item text-muted">All products well stocked. ✓</li>
+                }
+                @foreach (var p in Model.LowStock)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>@p.Name</strong>
+                            <div class="text-muted small">@p.Sku</div>
+                        </div>
+                        <span class="status-badge status-cancelled">@p.Stock left</span>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <div class="card-clean p-3 mt-3">
+            <h6 class="mb-2"><i class="bi bi-bar-chart me-1"></i>Catalog</h6>
+            <p class="mb-0">@Model.ProductsTotal active products across the shop.</p>
+        </div>
+    </div>
+</div>

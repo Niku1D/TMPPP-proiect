@@ -1,0 +1,17 @@
+@model Order
+@{ ViewData["Title"] = "Order confirmed"; }
+
+<div class="card-clean p-5 text-center" style="max-width:680px;margin:0 auto">
+    <div class="mb-3" style="font-size:4rem;color:var(--brand-leaf)"><i class="bi bi-check-circle-fill"></i></div>
+    <h1 class="mb-2">Thank you for your order!</h1>
+    <p class="lead text-muted">Order <strong>#@Model.Id</strong> was placed successfully.</p>
+
+    <div class="row g-3 my-4">
+        <div class="col-md-4"><div class="stat-tile"><div class="stat-label">Items</div><div class="stat-num">@Model.Items.Sum(i => i.Quantity)</div></div></div>
+        <div class="col-md-4"><div class="stat-tile alt"><div class="stat-label">Status</div><div class="stat-num" style="font-size:1.4rem">@Model.Status</div></div></div>
+        <div class="col-md-4"><div class="stat-tile info"><div class="stat-label">Total</div><div class="stat-num">$@Model.TotalPrice.ToString("0.00")</div></div></div>
+    </div>
+
+    <a class="btn btn-brand" asp-action="Details" asp-route-id="@Model.Id">View order details</a>
+    <a class="btn btn-brand-outline" asp-controller="Catalog" asp-action="Index">Keep shopping</a>
+</div>

@@ -1,0 +1,24 @@
+@model CategoryFormViewModel
+@{ ViewData["Title"] = "New Category"; }
+
+<h1 class="mb-4">New category</h1>
+
+<form method="post" asp-action="Create" class="card-clean p-4" style="max-width:540px">
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label small fw-semibold"></label>
+        <input asp-for="Name" class="form-control"/>
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label small fw-semibold"></label>
+        <textarea asp-for="Description" rows="2" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Icon" class="form-label small fw-semibold">Icon class</label>
+        <input asp-for="Icon" class="form-control" placeholder="bi-flower3"/>
+        <div class="form-text small">Any Bootstrap Icon class, e.g. <code>bi-flower1</code>, <code>bi-gift</code>.</div>
+    </div>
+    <button class="btn btn-brand">Save</button>
+    <a href="/Admin/Categories" class="btn btn-link">Cancel</a>
+</form>

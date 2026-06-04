@@ -1,0 +1,69 @@
+@model List<Product>
+@{ ViewData["Title"] = "Manage Products"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-1">Products</h1>
+        <p class="text-muted mb-0">@Model.Count active products</p>
+    </div>
+    <a href="/Admin/Products/Create" class="btn btn-brand"><i class="bi bi-plus-lg me-1"></i>New product</a>
+</div>
+
+<div class="table-clean">
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr>
+                <th class="ps-3">Product</th>
+                <th>Category</th>
+                <th>Color</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Featured</th>
+                <th class="text-end pe-3">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td class="ps-3">
+                    <div class="d-flex align-items-center gap-2">
+                        @if (!string.IsNullOrEmpty(p.ImageUrl))
+                        {
+                            <img src="@p.ImageUrl" alt="@p.Name" style="width:48px;height:48px;border-radius:10px;object-fit:cover"/>
+                        }
+                        <div>
+                            <strong>@p.Name</strong>
+                            <div class="text-muted small">@p.Sku</div>
+                        </div>
+                    </div>
+                </td>
+                <td>@p.Category?.Name</td>
+                <td>@p.Color</td>
+                <td>$@p.Price.ToString("0.00")</td>
+                <td>
+                    @if (p.Stock < 5) { <span class="status-badge status-cancelled">@p.Stock</span> }
+                    else { @p.Stock }
+                </td>
+                <td>
+                    @if (p.IsFeatured)
+                    {
+                        <i class="bi bi-star-fill" style="color:#f5b42b"></i>
+                    }
+                </td>
+                <td class="text-end pe-3">
+                    <a href="/Admin/Products/Edit/@p.Id" class="btn btn-link btn-sm"><i class="bi bi-pencil"></i></a>
+                    <form action="/Admin/Products/Duplicate/@p.Id" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-link btn-sm" type="submit" title="Duplicate"><i class="bi bi-files"></i></button>
+                    </form>
+                    <form action="/Admin/Products/Delete/@p.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this product?');">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-link btn-sm text-danger" type="submit"><i class="bi bi-trash"></i></button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

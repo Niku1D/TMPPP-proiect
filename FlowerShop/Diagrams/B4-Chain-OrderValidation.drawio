@@ -1,0 +1,79 @@
+<mxfile host="drawio-plugin" modified="2026-06-02T20:47:07.090Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" etag="UgBhvaeXD3Ipldl3pXo3" version="22.1.22" type="embed">
+  <diagram id="b4-chain" name="B4-Chain">
+    <mxGraphModel dx="1569" dy="1945" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;B4 — Chain of Responsibility: Order validation chain&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="600" y="-80" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="abs" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;abstract&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;OrderValidationHandler&lt;/b&gt;&lt;br/&gt;&lt;i&gt;«Handler»&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- _next: OrderValidationHandler?&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ LinkWith(next): OrderValidationHandler&lt;br/&gt;+ HandleAsync(ctx: ValidationContext): Task&lt;br/&gt;# ValidateAsync(ctx): Task &lt;i&gt;(abstract)&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=2;" parent="1" vertex="1">
+          <mxGeometry x="527" y="84" width="380" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;ValidationContext&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ UserId: int&lt;br/&gt;+ Items: List&amp;lt;CartItem&amp;gt;&lt;br/&gt;+ Errors: List&amp;lt;string&amp;gt;&lt;br/&gt;+ IsValid: bool&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="1050" y="65" width="280" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;UserValidationHandler&lt;/b&gt;&lt;br/&gt;&lt;i&gt;«ConcreteHandler»&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- users: IUserRepository&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;# ValidateAsync(ctx): Task&lt;br/&gt;&lt;i&gt;// adds error if user not found&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="203" y="311" width="320" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="empty" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;CartNotEmptyHandler&lt;/b&gt;&lt;br/&gt;&lt;i&gt;«ConcreteHandler»&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;i&gt;(no fields)&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;# ValidateAsync(ctx): Task&lt;br/&gt;&lt;i&gt;// error if Items.Count == 0&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="608" y="340" width="320" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="stock" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;StockValidationHandler&lt;/b&gt;&lt;br/&gt;&lt;i&gt;«ConcreteHandler»&lt;/i&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- products: IProductRepository&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;# ValidateAsync(ctx): Task&lt;br/&gt;&lt;i&gt;// error if any item exceeds stock&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+          <mxGeometry x="985" y="254" width="340" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="facade" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;OrderFacade (Client)&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;userHandler.LinkWith(cartHandler).LinkWith(stockHandler)&lt;br/&gt;await userHandler.HandleAsync(ctx)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="55" y="140" width="359" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=block;endFill=0;html=1;" parent="1" source="user" target="abs" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=block;endFill=0;html=1;" parent="1" source="empty" target="abs" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=block;endFill=0;html=1;" parent="1" source="stock" target="abs" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="endArrow=open;html=1;curved=1;" parent="1" source="abs" target="abs" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="100" />
+              <mxPoint x="1000" y="60" />
+              <mxPoint x="600" y="60" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4l" value="_next 0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e4" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="endArrow=open;html=1;" parent="1" source="abs" target="ctx" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5l" value="«processes»" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e5" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="1. User" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="226" y="1029" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="2. Cart" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="666" y="1029" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="3. Stock" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fillColor=#f5f5f5;strokeColor=#666666;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="1146" y="1029" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="seq1" style="endArrow=open;html=1;dashed=1;" parent="1" source="c1" target="c2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="seq2" style="endArrow=open;html=1;dashed=1;" parent="1" source="c2" target="c3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="endArrow=open;html=1;" parent="1" source="facade" target="user" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6l" value="«wires &amp; starts»" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e6" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

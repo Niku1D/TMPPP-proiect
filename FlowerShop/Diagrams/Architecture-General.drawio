@@ -1,0 +1,172 @@
+<mxfile host="drawio-plugin" modified="2026-06-02T21:15:28.109Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" etag="9464vFlIhYSVsLLzbzgy" version="22.1.22" type="embed">
+  <diagram id="arch-general" name="General Architecture">
+    <mxGraphModel dx="590" dy="539" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="819" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Figure 2.1 — General Architecture of the FlowerShop System&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="200" y="14" width="820" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="browser" value="&lt;b&gt;Browser&lt;/b&gt;&lt;br/&gt;(Client)" style="shape=mxgraph.mockup.containers.browser;fillColor=#dae8fc;strokeColor=#6c8ebf;whiteSpace=wrap;html=1;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="30" y="290" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" value="Presentation Layer" style="swimlane;startSize=28;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;html=1;" parent="1" vertex="1">
+          <mxGeometry x="200" y="60" width="820" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_ctrl_hdr" value="&lt;b&gt;Controllers&lt;/b&gt;" style="text;html=1;align=center;fontStyle=1;fontSize=11;fillColor=none;strokeColor=none;" parent="l1" vertex="1">
+          <mxGeometry x="10" y="35" width="380" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l1c0" value="HomeController" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;" parent="l1" vertex="1">
+          <mxGeometry x="10" y="60" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l1c1" value="CatalogController" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;" parent="l1" vertex="1">
+          <mxGeometry x="120" y="60" width="130" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l1c2" value="CartController" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;" parent="l1" vertex="1">
+          <mxGeometry x="260" y="60" width="110" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l1c3" value="OrderController" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;" parent="l1" vertex="1">
+          <mxGeometry x="10" y="110" width="115" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l1c4" value="AccountController" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;" parent="l1" vertex="1">
+          <mxGeometry x="135" y="110" width="130" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_adm_hdr" value="&lt;b&gt;Admin Controllers&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cce5ff;strokeColor=#6c8ebf;fontSize=10;fontStyle=1;" parent="l1" vertex="1">
+          <mxGeometry x="278" y="110" width="130" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_view_hdr" value="&lt;b&gt;Razor Views (.cshtml) + Bootstrap 5&lt;/b&gt;" style="text;html=1;align=center;fontStyle=1;fontSize=11;fillColor=none;strokeColor=none;" parent="l1" vertex="1">
+          <mxGeometry x="410" y="35" width="390" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l1v0" value="Catalog / Details" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;" parent="l1" vertex="1">
+          <mxGeometry x="410" y="60" width="120" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l1v1" value="Cart / Order" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;" parent="l1" vertex="1">
+          <mxGeometry x="540" y="60" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l1v2" value="Account" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;" parent="l1" vertex="1">
+          <mxGeometry x="650" y="60" width="80" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l1v3" value="Admin Views" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;" parent="l1" vertex="1">
+          <mxGeometry x="740" y="60" width="70" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l1v4" value="_Layout.cshtml + TempData" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=10;" parent="l1" vertex="1">
+          <mxGeometry x="410" y="110" width="400" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="Business Logic Layer (Services + Design Patterns)" style="swimlane;startSize=28;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;html=1;" parent="1" vertex="1">
+          <mxGeometry x="200" y="290" width="820" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="l2s0" value="ProductService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="10" y="40" width="110" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2s1" value="OrderService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="130" y="40" width="110" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2s2" value="CartService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="250" y="40" width="100" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2s3" value="AuthService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="360" y="40" width="90" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2s4" value="BundleService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="460" y="40" width="100" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2s5" value="ReviewService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="570" y="40" width="100" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2s6" value="DiscountService" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="680" y="40" width="120" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_pat_hdr" value="&lt;b&gt;Design Patterns (12)&lt;/b&gt;" style="text;html=1;align=center;fontStyle=1;fontSize=11;fillColor=none;strokeColor=none;" parent="l2" vertex="1">
+          <mxGeometry x="10" y="74" width="800" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p0" value="Factory (C1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="10" y="96" width="90" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p1" value="Builder (C2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="108" y="96" width="90" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p2" value="Singleton (C3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="206" y="96" width="100" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p3" value="Prototype (C4)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="314" y="96" width="100" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p4" value="Facade (S2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="422" y="96" width="90" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p5" value="Decorator (S3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="520" y="96" width="100" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p6" value="Adapter (S4)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="628" y="96" width="90" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p7" value="Composite (S5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="726" y="96" width="84" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p8" value="Strategy (B1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="10" y="132" width="90" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p9" value="Observer (B2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="108" y="132" width="90" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p10" value="State (B3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="206" y="132" width="90" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p11" value="Chain (B4)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="304" y="132" width="90" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l2p12" value="Repository (S1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;" parent="l2" vertex="1">
+          <mxGeometry x="402" y="132" width="110" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="Data Access Layer (Repositories + EF Core)" style="swimlane;startSize=28;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=12;html=1;" parent="1" vertex="1">
+          <mxGeometry x="200" y="520" width="820" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="l3r0" value="IProductRepository&lt;br/&gt;+ ProductRepository&lt;br/&gt;+ LoggingProductRepository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=10;" parent="l3" vertex="1">
+          <mxGeometry x="10" y="38" width="175" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="l3r1" value="IOrderRepository&lt;br/&gt;+ OrderRepository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=10;" parent="l3" vertex="1">
+          <mxGeometry x="195" y="38" width="150" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="l3r2" value="IUserRepository&lt;br/&gt;+ UserRepository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=10;" parent="l3" vertex="1">
+          <mxGeometry x="355" y="38" width="145" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="l3r3" value="ICategoryRepository&lt;br/&gt;+ CategoryRepository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=10;" parent="l3" vertex="1">
+          <mxGeometry x="510" y="38" width="155" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="l3r4" value="IReviewRepository&lt;br/&gt;IWishlistRepository&lt;br/&gt;IDiscountCodeRepository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontSize=10;" parent="l3" vertex="1">
+          <mxGeometry x="675" y="38" width="135" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_ef" value="&lt;b&gt;AppDbContext (EF Core + Npgsql)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" parent="l3" vertex="1">
+          <mxGeometry x="10" y="112" width="800" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br/&gt;(FlowerShopDb)" style="shape=mxgraph.flowchart.database;fillColor=#fff2cc;strokeColor=#d6b656;whiteSpace=wrap;html=1;fontSize=12;" parent="1" vertex="1">
+          <mxGeometry x="1060" y="540" width="120" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e_browser_l1" style="endArrow=block;startArrow=block;startFill=1;endFill=1;html=1;strokeWidth=2;strokeColor=#6c8ebf;" parent="1" source="browser" target="l1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_browser_l1l" value="HTTP / HTTPS" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e_browser_l1" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l1_l2" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#82b366;" parent="1" source="l1" target="l2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l1_l2l" value="calls Services" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e_l1_l2" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l2_l3" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#d6b656;" parent="1" source="l2" target="l3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l2_l3l" value="calls Repositories" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e_l2_l3" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3_db" style="endArrow=block;endFill=1;html=1;strokeWidth=2;strokeColor=#d6b656;" parent="1" source="l3_ef" target="db" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_l3_dbl" value="Npgsql / EF Core" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e_l3_db" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

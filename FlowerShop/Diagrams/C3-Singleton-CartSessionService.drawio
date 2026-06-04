@@ -1,0 +1,43 @@
+<mxfile host="drawio-plugin" modified="2026-06-02T20:49:55.839Z" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36" etag="fobRHTgvQ7z-XfcEimiF" version="22.1.22" type="embed">
+  <diagram id="c3-singleton" name="C3-Singleton">
+    <mxGraphModel dx="1117" dy="776" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;C3 — Singleton Pattern: CartSessionService (scoped-per-request)&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="300" y="20" width="580" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cart" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;scoped singleton&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;CartSessionService&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- SessionKey: const string = &quot;cart&quot;&lt;br/&gt;- _lines: List&amp;lt;CartLine&amp;gt;?&lt;br/&gt;- http: IHttpContextAccessor&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Lines: IReadOnlyList&amp;lt;CartLine&amp;gt;&lt;br/&gt;+ ItemCount: int&lt;br/&gt;+ Add(productId, quantity): void&lt;br/&gt;+ UpdateQuantity(pid, qty): void&lt;br/&gt;+ Remove(productId): void&lt;br/&gt;+ Clear(): void&lt;br/&gt;- Load(): List&amp;lt;CartLine&amp;gt;&lt;br/&gt;- Save(): void&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+          <mxGeometry x="447" y="194" width="227" height="229" as="geometry" />
+        </mxCell>
+        <mxCell id="line" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;CartLine&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ ProductId: int&lt;br/&gt;+ Quantity: int&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+          <mxGeometry x="767" y="200" width="153" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="http" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;&amp;lt;&amp;lt;interface&amp;gt;&amp;gt;&lt;/i&gt;&lt;br/&gt;&lt;b&gt;IHttpContextAccessor&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ HttpContext: HttpContext?&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="767" y="377" width="185" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="di" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;Program.cs / DI Container&lt;/b&gt;&lt;/p&gt;&lt;hr/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;services.AddScoped&amp;lt;CartSessionService&amp;gt;()&lt;br/&gt;&lt;i&gt;// one instance per HTTP request&lt;/i&gt;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="95" y="246" width="263" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=diamondThin;endFill=0;html=1;startArrow=none;endSize=14;" parent="1" source="line" target="cart" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1l" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e1" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=open;html=1;" parent="1" source="cart" target="http" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2l" value="«uses»" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e2" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=open;html=1;dashed=1;" parent="1" source="di" target="cart" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3l" value="«registers»" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;" parent="e3" vertex="1" connectable="0">
+          <mxGeometry x="-0.1" relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

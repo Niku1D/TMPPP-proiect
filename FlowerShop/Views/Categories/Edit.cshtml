@@ -1,0 +1,24 @@
+@model CategoryFormViewModel
+@{ ViewData["Title"] = "Edit Category"; }
+
+<h1 class="mb-4">Edit category</h1>
+
+<form method="post" asp-action="Edit" class="card-clean p-4" style="max-width:540px">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id"/>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label small fw-semibold"></label>
+        <input asp-for="Name" class="form-control"/>
+        <span asp-validation-for="Name" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label small fw-semibold"></label>
+        <textarea asp-for="Description" rows="2" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Icon" class="form-label small fw-semibold">Icon</label>
+        <input asp-for="Icon" class="form-control"/>
+    </div>
+    <button class="btn btn-brand">Save changes</button>
+    <a href="/Admin/Categories" class="btn btn-link">Cancel</a>
+</form>

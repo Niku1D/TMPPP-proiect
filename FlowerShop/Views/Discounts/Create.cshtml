@@ -1,0 +1,5 @@
+@model DiscountFormViewModel
+@{ ViewData["Title"] = "New discount"; }
+
+<h1 class="mb-4">New discount code</h1>
+@await Html.PartialAsync("_DiscountForm", Model)

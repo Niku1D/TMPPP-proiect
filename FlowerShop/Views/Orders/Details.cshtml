@@ -1,0 +1,75 @@
+@model Order
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+    var nextStates = (IEnumerable<OrderStatus>)(ViewBag.NextStates ?? Enumerable.Empty<OrderStatus>());
+    string StatusClass(OrderStatus s) => "status-" + s.ToString().ToLower();
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="mb-1">Order #@Model.Id</h1>
+        <p class="text-muted mb-0">@Model.CreatedAt.ToLocalTime().ToString("MMMM d, yyyy 'at' h:mm tt")</p>
+    </div>
+    <span class="status-badge @StatusClass(Model.Status)" style="font-size:1rem">@Model.Status</span>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card-clean p-4">
+            <h5 class="mb-3">Items</h5>
+            @foreach (var item in Model.Items)
+            {
+                <div class="d-flex gap-3 py-2 border-bottom align-items-center">
+                    <img src="@item.Product?.ImageUrl" alt="@item.Product?.Name" style="width:56px;height:56px;border-radius:10px;object-fit:cover"/>
+                    <div class="flex-grow-1">
+                        <strong>@item.Product?.Name</strong>
+                        <div class="text-muted small">$@item.UnitPrice.ToString("0.00") × @item.Quantity</div>
+                    </div>
+                    <strong>$@((item.UnitPrice * item.Quantity).ToString("0.00"))</strong>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-clean p-4 mb-3">
+            <h5 class="mb-3">Customer</h5>
+            <p class="mb-1"><strong>@Model.User?.Name</strong></p>
+            <p class="text-muted small mb-0">@Model.User?.Email</p>
+        </div>
+        <div class="card-clean p-4 mb-3">
+            <h5 class="mb-3">Summary</h5>
+            <div class="d-flex justify-content-between mb-2"><span class="text-muted">Subtotal</span><span>$@Model.Subtotal.ToString("0.00")</span></div>
+            @if (Model.DiscountAmount > 0)
+            {
+                <div class="d-flex justify-content-between mb-2 text-success">
+                    <span>Discount @(Model.DiscountCode is not null ? $"({Model.DiscountCode.Code})" : "")</span>
+                    <span>−$@Model.DiscountAmount.ToString("0.00")</span>
+                </div>
+            }
+            <hr/>
+            <div class="d-flex justify-content-between"><strong>Total</strong><strong style="color:var(--brand-primary)">$@Model.TotalPrice.ToString("0.00")</strong></div>
+        </div>
+
+        @if (nextStates.Any())
+        {
+            <div class="card-clean p-4">
+                <h5>Update status</h5>
+                <form method="post" action="/Admin/Orders/UpdateStatus/@Model.Id" class="d-flex gap-2 align-items-end">
+                    @Html.AntiForgeryToken()
+                    <select name="newStatus" class="form-select">
+                        @foreach (var s in nextStates) { <option value="@s">@s</option> }
+                    </select>
+                    <button type="submit" class="btn btn-brand">Apply</button>
+                </form>
+            </div>
+        }
+        else
+        {
+            <div class="card-clean p-3 text-muted small">
+                <i class="bi bi-flag me-1"></i>No further transitions allowed from <strong>@Model.Status</strong>.
+            </div>
+        }
+    </div>
+</div>
+
+<div class="mt-4"><a href="/Admin/Orders" class="btn btn-brand-outline">← Back to orders</a></div>

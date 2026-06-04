@@ -1,0 +1,56 @@
+@model ProfileViewModel
+@{ ViewData["Title"] = "Profile"; }
+
+<h1 class="mb-4">My profile</h1>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card-clean p-4 text-center">
+            <div style="width:90px;height:90px;border-radius:50%;background:var(--brand-cream);display:inline-flex;align-items:center;justify-content:center;margin-bottom:1rem">
+                <i class="bi bi-person" style="font-size:3rem;color:var(--brand-primary)"></i>
+            </div>
+            <h4>@Model.Name</h4>
+            <div class="text-muted">@Model.Email</div>
+            <div class="text-muted small mt-1">Member since @Model.MemberSince.ToLocalTime().ToString("MMM yyyy")</div>
+        </div>
+
+        <div class="row g-3 mt-3">
+            <div class="col-6">
+                <div class="stat-tile">
+                    <div class="stat-label">Orders</div>
+                    <div class="stat-num">@Model.OrderCount</div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="stat-tile alt">
+                    <div class="stat-label">Wishlist</div>
+                    <div class="stat-num">@Model.WishlistCount</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-8">
+        <div class="card-clean p-4 mb-3">
+            <h5 class="mb-3">Update profile</h5>
+            <form asp-action="UpdateProfile" method="post">
+                @Html.AntiForgeryToken()
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Name</label>
+                        <input asp-for="Name" class="form-control"/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Email</label>
+                        <input value="@Model.Email" class="form-control" disabled/>
+                    </div>
+                </div>
+                <button class="btn btn-brand mt-3">Save changes</button>
+            </form>
+        </div>
+        <div class="card-clean p-4">
+            <h5 class="mb-3">Security</h5>
+            <p class="text-muted small">Keep your account secure by updating your password regularly.</p>
+            <a asp-action="ChangePassword" class="btn btn-brand-outline"><i class="bi bi-key me-1"></i>Change password</a>
+        </div>
+    </div>
+</div>
