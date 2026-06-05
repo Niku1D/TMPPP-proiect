@@ -3,7 +3,7 @@ using FlowerShop.Repositories;
 
 namespace FlowerShop.Patterns.Structural;
 
-// S3 Decorator: wraps IProductRepository to add logging without changing the wrapped impl.
+
 public class LoggingProductRepository : IProductRepository
 {
     private readonly IProductRepository _inner;

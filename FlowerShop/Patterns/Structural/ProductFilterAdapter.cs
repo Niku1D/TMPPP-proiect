@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace FlowerShop.Patterns.Structural;
 
-// S4 Adapter: turns raw HTTP query string into a strongly-typed ProductFilter.
+
 public class ProductFilterAdapter
 {
     public ProductFilter Adapt(IQueryCollection query)

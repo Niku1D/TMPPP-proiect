@@ -1,11 +1,6 @@
 namespace FlowerShop.Patterns.Structural.Composite;
 
-/// <summary>
-/// S5 — Composite Pattern: Composite.
-/// A bouquet or gift set that is composed of IFlowerComponent children
-/// (either single FlowerLeaf items, or nested FlowerBundles).
-/// GetTotalPrice() aggregates the price of all children, optionally applying a markup.
-/// </summary>
+
 public class FlowerBundle : IFlowerComponent
 {
     private readonly List<IFlowerComponent> _children = new();
@@ -13,10 +8,7 @@ public class FlowerBundle : IFlowerComponent
     public string  Name        { get; }
     public string  Description { get; }
 
-    /// <summary>
-    /// Optional price multiplier (e.g. 1.10 = 10% bundle markup for packaging/assembly).
-    /// Defaults to 1.0 (no markup).
-    /// </summary>
+ 
     public decimal Markup { get; init; } = 1.0m;
 
     public FlowerBundle(string name, string description = "", decimal markup = 1.0m)
@@ -26,7 +18,6 @@ public class FlowerBundle : IFlowerComponent
         Markup      = markup;
     }
 
-    // ---------- Tree management ----------
 
     public void Add(IFlowerComponent component)
     {
@@ -36,7 +27,7 @@ public class FlowerBundle : IFlowerComponent
 
     public void Remove(IFlowerComponent component) => _children.Remove(component);
 
-    // ---------- IFlowerComponent ----------
+
 
     public string GetName() => Name;
 

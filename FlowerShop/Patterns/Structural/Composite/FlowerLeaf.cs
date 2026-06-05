@@ -2,10 +2,7 @@ using FlowerShop.Models.Entities;
 
 namespace FlowerShop.Patterns.Structural.Composite;
 
-/// <summary>
-/// S5 — Composite Pattern: Leaf.
-/// Represents a single flower product. Has no children.
-/// </summary>
+
 public class FlowerLeaf : IFlowerComponent
 {
     public Product Product  { get; }

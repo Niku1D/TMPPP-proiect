@@ -13,7 +13,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddDbContext<AppDbContext>(opt =>
-    opt.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+    opt.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(opt =>
@@ -34,7 +34,7 @@ builder.Services
     });
 builder.Services.AddAuthorization();
 
-// S1 Repository (with S3 LoggingProductRepository decorating ProductRepository)
+
 builder.Services.AddScoped<ProductRepository>();
 builder.Services.AddScoped<IProductRepository>(sp =>
     new LoggingProductRepository(
@@ -47,15 +47,15 @@ builder.Services.AddScoped<IWishlistRepository, WishlistRepository>();
 builder.Services.AddScoped<IDiscountCodeRepository, DiscountCodeRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 
-// S2 Facade, S4 Adapter
+
 builder.Services.AddScoped<OrderFacade>();
 builder.Services.AddSingleton<ProductFilterAdapter>();
 
-// C1 Factory, C3 Singleton-per-request
+
 builder.Services.AddScoped<RepositoryFactory>();
 builder.Services.AddScoped<CartSessionService>();
 
-// B1 Strategy
+
 builder.Services.AddSingleton<IProductSortStrategy, SortByName>();
 builder.Services.AddSingleton<IProductSortStrategy, SortByPriceAsc>();
 builder.Services.AddSingleton<IProductSortStrategy, SortByPriceDesc>();
@@ -63,14 +63,14 @@ builder.Services.AddSingleton<IProductSortStrategy, SortByNewest>();
 builder.Services.AddSingleton<IProductSortStrategy, SortByRating>();
 builder.Services.AddSingleton<ProductSortStrategyResolver>();
 
-// B2 Observer
+
 builder.Services.AddScoped<IOrderEventHandler, StockReducerHandler>();
 builder.Services.AddScoped<IOrderEventHandler, LowStockCheckerHandler>();
 
-// B3 State machine
+
 builder.Services.AddSingleton<OrderStateMachine>();
 
-// Services layer
+
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
@@ -80,7 +80,7 @@ builder.Services.AddScoped<IWishlistService, WishlistService>();
 builder.Services.AddScoped<IDiscountService, DiscountService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 
-// S5 Composite Pattern
+
 builder.Services.AddScoped<IBundleService, BundleService>();
 
 var app = builder.Build();

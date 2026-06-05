@@ -2,7 +2,6 @@ using FlowerShop.Models.Enums;
 
 namespace FlowerShop.Patterns.Behavioral;
 
-// B3 State: enforces legal OrderStatus transitions.
 public class OrderStateMachine
 {
     private static readonly Dictionary<OrderStatus, HashSet<OrderStatus>> Allowed = new()

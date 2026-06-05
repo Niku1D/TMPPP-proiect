@@ -7,8 +7,7 @@ using FlowerShop.Services;
 
 namespace FlowerShop.Patterns.Structural;
 
-// S2 Facade: hides the complexity of placing/cancelling an order.
-// PlaceOrder orchestrates: discount validation → validation chain → builder → persist → notify observers → clear cart.
+
 public class OrderFacade(
     IProductRepository products,
     IOrderRepository orders,

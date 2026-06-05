@@ -83,14 +83,14 @@ public static class SeedData
         db.Products.AddRange(
             // Roses
             new Product { Sku = "RO-RED-01", Name = "Red Velvet Rose", Description = "A classic deep-red rose with a velvety texture and rich fragrance.", Price = 4.50m, Stock = 60, Color = "Red", ImageUrl = "https://images.unsplash.com/photo-1494972308805-463bc619d34e?w=600", CategoryId = c("Roses"), IsFeatured = true, CreatedAt = now.AddDays(-40) },
-            new Product { Sku = "RO-WHT-01", Name = "Ivory White Rose", Description = "Elegant white rose, perfect for weddings and refined arrangements.", Price = 4.75m, Stock = 40, Color = "White", ImageUrl = "https://images.unsplash.com/photo-1561553873-e8491a564fd0?w=600", CategoryId = c("Roses"), CreatedAt = now.AddDays(-35) },
+            new Product { Sku = "RO-WHT-01", Name = "Ivory White Rose", Description = "Elegant white rose, perfect for weddings and refined arrangements.", Price = 4.75m, Stock = 40, Color = "White", ImageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnmgpkf4h3cIkDi8xjCYGhx6G5B5RUgiqbhw&s", CategoryId = c("Roses"), CreatedAt = now.AddDays(-35) },
             new Product { Sku = "RO-PNK-01", Name = "Blush Pink Rose", Description = "Soft pink rose with delicate petals — a romantic choice.", Price = 4.50m, Stock = 50, Color = "Pink", ImageUrl = "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600", CategoryId = c("Roses"), CreatedAt = now.AddDays(-30) },
-            new Product { Sku = "RO-YLW-01", Name = "Golden Sunshine Rose", Description = "Bright yellow rose symbolizing friendship and warmth.", Price = 4.60m, Stock = 25, Color = "Yellow", ImageUrl = "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=600", CategoryId = c("Roses"), CreatedAt = now.AddDays(-22) },
+            new Product { Sku = "RO-YLW-01", Name = "Golden Sunshine Rose", Description = "Bright yellow rose symbolizing friendship and warmth.", Price = 4.60m, Stock = 25, Color = "Yellow", ImageUrl = "https://flowerscuddles.com/cdn/shop/files/Yellow_roses_bouquet.jpg?v=1742873192&width=640", CategoryId = c("Roses"), CreatedAt = now.AddDays(-22) },
 
             // Tulips
             new Product { Sku = "TU-PNK-01", Name = "Spring Pink Tulip", Description = "Slender pink tulip from Dutch growers, sold by the stem.", Price = 3.20m, Stock = 80, Color = "Pink", ImageUrl = "https://images.unsplash.com/photo-1520763185298-1b434c919102?w=600", CategoryId = c("Tulips"), CreatedAt = now.AddDays(-20) },
             new Product { Sku = "TU-YLW-01", Name = "Lemon Yellow Tulip", Description = "Cheerful yellow tulip that brightens any vase.", Price = 3.20m, Stock = 4, Color = "Yellow", ImageUrl = "https://images.unsplash.com/photo-1587814213271-7a6625b76c33?w=600", CategoryId = c("Tulips"), CreatedAt = now.AddDays(-18) },
-            new Product { Sku = "TU-RED-01", Name = "Crimson Tulip Bundle", Description = "Bundle of 10 deep-red tulips, ready to display.", Price = 22.00m, Stock = 15, Color = "Red", ImageUrl = "https://images.unsplash.com/photo-1526045431048-f857369baa09?w=600", CategoryId = c("Tulips"), IsFeatured = true, CreatedAt = now.AddDays(-12) },
+            new Product { Sku = "TU-RED-01", Name = "Crimson Tulip Bundle", Description = "Bundle of 10 deep-red tulips, ready to display.", Price = 22.00m, Stock = 15, Color = "Red", ImageUrl = "https://floralarose.com/wp-content/uploads/2026/02/2.jpg", CategoryId = c("Tulips"), IsFeatured = true, CreatedAt = now.AddDays(-12) },
 
             // Lilies
             new Product { Sku = "LI-WHT-01", Name = "Casablanca White Lily", Description = "Large fragrant white lily ideal for ceremonies.", Price = 6.00m, Stock = 25, Color = "White", ImageUrl = "https://images.unsplash.com/photo-1565011523534-747a8601f10a?w=600", CategoryId = c("Lilies"), CreatedAt = now.AddDays(-25) },
@@ -98,11 +98,11 @@ public static class SeedData
 
             // Orchids
             new Product { Sku = "OR-PUR-01", Name = "Purple Phalaenopsis", Description = "Elegant potted orchid in deep purple — blooms last 8-12 weeks.", Price = 28.00m, Stock = 10, Color = "Purple", ImageUrl = "https://images.unsplash.com/photo-1566896546931-c47ff5fbe5b0?w=600", CategoryId = c("Orchids"), IsFeatured = true, CreatedAt = now.AddDays(-7) },
-            new Product { Sku = "OR-WHT-01", Name = "White Moth Orchid", Description = "Pristine white phalaenopsis in a ceramic pot.", Price = 32.00m, Stock = 6, Color = "White", ImageUrl = "https://images.unsplash.com/photo-1567748157439-651aca2ff064?w=600", CategoryId = c("Orchids"), CreatedAt = now.AddDays(-6) },
+            new Product { Sku = "OR-WHT-01", Name = "White Moth Orchid", Description = "Pristine white phalaenopsis in a ceramic pot.", Price = 32.00m, Stock = 6, Color = "White", ImageUrl = "https://www.joyusgarden.com/wp-content/uploads/2015/09/P1050938_new.jpg", CategoryId = c("Orchids"), CreatedAt = now.AddDays(-6) },
 
             // Sunflowers
             new Product { Sku = "SU-YLW-01", Name = "Giant Sunflower", Description = "Tall, bright sunflower head — sold individually.", Price = 5.50m, Stock = 35, Color = "Yellow", ImageUrl = "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?w=600", CategoryId = c("Sunflowers"), CreatedAt = now.AddDays(-14) },
-            new Product { Sku = "SU-MIX-01", Name = "Sunflower Trio", Description = "Set of 3 sunflowers, perfect for a centerpiece.", Price = 14.99m, Stock = 12, Color = "Yellow", ImageUrl = "https://images.unsplash.com/photo-1502209524164-acea936639a2?w=600", CategoryId = c("Sunflowers"), CreatedAt = now.AddDays(-11) },
+            new Product { Sku = "SU-MIX-01", Name = "Sunflower Trio", Description = "Set of 3 sunflowers, perfect for a centerpiece.", Price = 14.99m, Stock = 12, Color = "Yellow", ImageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8zZLk5BhGgAh2gJSzMaarRHZl30Kf3BQcYw&s", CategoryId = c("Sunflowers"), CreatedAt = now.AddDays(-11) },
 
             // Daisies
             new Product { Sku = "DA-WHT-01", Name = "White Gerbera Daisy", Description = "Classic white gerbera with a sunny yellow center.", Price = 3.80m, Stock = 45, Color = "White", ImageUrl = "https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=600", CategoryId = c("Daisies"), CreatedAt = now.AddDays(-13) },
@@ -123,8 +123,8 @@ public static class SeedData
 
             // Tools
             new Product { Sku = "TL-PRN-01", Name = "Pruning Shears", Description = "Bypass pruning shears with ergonomic grip. Carbon steel.", Price = 19.99m, Stock = 25, Color = "Red", ImageUrl = "https://images.unsplash.com/photo-1542354338-7ae0a82f6c91?w=600", CategoryId = c("Tools"), CreatedAt = now.AddDays(-24) },
-            new Product { Sku = "TL-WAT-01", Name = "Brass Watering Can", Description = "1.5L brass watering can with a long spout — perfect for indoor plants.", Price = 34.00m, Stock = 15, Color = "Brass", ImageUrl = "https://images.unsplash.com/photo-1444858291040-58f756a3bdd6?w=600", CategoryId = c("Tools"), IsFeatured = true, CreatedAt = now.AddDays(-26) },
-            new Product { Sku = "TL-GLV-01", Name = "Gardening Gloves", Description = "Breathable nitrile-coated gloves, sizes M/L.", Price = 8.50m, Stock = 50, Color = "Green", ImageUrl = "https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=600", CategoryId = c("Tools"), CreatedAt = now.AddDays(-15) },
+            new Product { Sku = "TL-WAT-01", Name = "Brass Watering Can", Description = "1.5L brass watering can with a long spout — perfect for indoor plants.", Price = 34.00m, Stock = 15, Color = "Brass", ImageUrl = "https://jennacooperla.com/cdn/shop/files/kikkerland-garden-tools-objects-watering-can-43985631019263.jpg?v=1727956952", CategoryId = c("Tools"), IsFeatured = true, CreatedAt = now.AddDays(-26) },
+            new Product { Sku = "TL-GLV-01", Name = "Gardening Gloves", Description = "Breathable nitrile-coated gloves, sizes M/L.", Price = 8.50m, Stock = 50, Color = "Green", ImageUrl = "https://cdn11.bigcommerce.com/s-fs1e9gadbj/images/stencil/1280x1280/products/143/502/Sun_gloves___28654.1726160673.jpg?c=1", CategoryId = c("Tools"), CreatedAt = now.AddDays(-15) },
 
             // Accessories
             new Product { Sku = "AC-RIB-01", Name = "Satin Ribbon Roll", Description = "Premium satin ribbon, 10m roll. Available in multiple colors.", Price = 6.00m, Stock = 80, Color = "Pink", ImageUrl = "https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=600", CategoryId = c("Accessories"), CreatedAt = now.AddDays(-27) },
